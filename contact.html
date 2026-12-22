@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Dreamscape</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px;min-height:100vh;color:white;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#492078,#130626 55%,#05020e)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+nav a{color:#d9baff;text-decoration:none;margin:8px}
+h1{text-align:center;font-size:clamp(40px,8vw,65px);margin:75px 0 10px}
+.subtitle{text-align:center;color:#cbb8e8;margin-bottom:35px}
+form{max-width:520px;margin:auto;padding:30px;border:1px solid #a66cff66;border-radius:22px;background:#ffffff0c;box-shadow:0 0 30px #792bff33}
+label{display:block;margin:17px 0 8px;color:#e0c9ff}
+input,textarea{width:100%;padding:13px;border:1px solid #9b64cf;border-radius:10px;background:#160c2a;color:white;font-size:15px}
+textarea{min-height:140px;resize:vertical}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:25px;background:linear-gradient(90deg,#873ce2,#c05bdb);color:white;font-size:16px;cursor:pointer}
+button:hover{opacity:.85}
+.note{text-align:center;color:#bba5d5;font-size:13px;margin-top:15px}
+footer{text-align:center;color:#9f8bb9;margin-top:60px}
+</style>
+</head>
+<body>
+
+<nav>
+<strong>✦ DREAMSCAPE</strong>
+<div>
+<a href="index.html">Home</a>
+<a href="wallpapers.html">Wallpapers</a>
+<a href="explore.html">Explore</a>
+<a href="music.html">Music</a>
+<a href="about.html">About</a>
+</div>
+</nav>
+
+<h1>Get In Touch</h1>
+<p class="subtitle">Have an idea, question or just want to say hello?</p>
+
+<form id="contactForm">
+<label for="name">Your Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
+
+<label for="email">Your Email</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label for="message">Your Message</label>
+<textarea id="message" placeholder="Write your message..." required></textarea>
+
+<button type="submit">Send Message ✨</button>
+<p class="note">Your email app will open with your message ready to send.</p>
+</form>
+
+<footer>Dreamscape © 2026 · Made for dreamers</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const message=document.getElementById("message").value.trim();
+
+ const subject=encodeURIComponent("Dreamscape Contact Message");
+ const body=encodeURIComponent(
+  "Name: "+name+"\nEmail: "+email+"\n\nMessage:\n"+message
+ );
+
+ window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+</script>
+
+</body>
+</html>
