@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore | Dreamscape</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;color:white;min-height:100vh;
+ background:linear-gradient(135deg,#080018,#190536,#090c2b);
+ padding:25px;
+}
+nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+nav a{color:#d9baff;text-decoration:none;margin:8px}
+h1{font-size:clamp(38px,8vw,65px);text-align:center;margin:75px 0 12px}
+p.subtitle{text-align:center;color:#c8b5e8;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:auto}
+.card{
+ min-height:220px;border:1px solid #a66cff66;border-radius:20px;
+ padding:25px;display:flex;flex-direction:column;justify-content:end;
+ background:linear-gradient(145deg,#5720a8,#171044 65%,#08051b);
+ box-shadow:0 0 25px #792bff22;transition:.3s
+}
+.card:hover{transform:translateY(-7px);box-shadow:0 0 30px #a65cff66}
+.card:nth-child(2){background:linear-gradient(145deg,#bd438f,#281044)}
+.card:nth-child(3){background:linear-gradient(145deg,#176b9b,#111638)}
+.card:nth-child(4){background:linear-gradient(145deg,#713cba,#10102e)}
+.card h2{margin-bottom:10px}
+.card p{color:#e0d4f4;line-height:1.5}
+footer{text-align:center;color:#9c8bb7;margin:55px 0 15px}
+</style>
+</head>
+<body>
+<nav>
+ <strong>✦ DREAMSCAPE</strong>
+ <div>
+  <a href="index.html">Home</a>
+  <a href="wallpapers.html">Wallpapers</a>
+  <a href="explore.html">Explore</a>
+ </div>
+</nav>
+
+<h1>Explore The Unknown</h1>
+<p class="subtitle">Choose a universe. Discover a different feeling.</p>
+
+<section class="grid">
+ <article class="card">
+  <h2>🌌 Galaxy World</h2>
+  <p>Travel through endless stars, distant galaxies and cosmic dreams.</p>
+ </article>
+ <article class="card">
+  <h2>🌙 Midnight Dreams</h2>
+  <p>A peaceful space for night lovers and quiet thoughts.</p>
+ </article>
+ <article class="card">
+  <h2>💜 Neon Universe</h2>
+  <p>Discover futuristic colours, glowing lights and digital worlds.</p>
+ </article>
+ <article class="card">
+  <h2>✨ Dream Zone</h2>
+  <p>Escape reality and let your imagination take over.</p>
+ </article>
+</section>
+
+<footer>Made for dreamers · Dreamscape © 2026</footer>
+</body>
+</html>
