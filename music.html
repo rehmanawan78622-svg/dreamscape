@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music | Dreamscape</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px;color:white;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#422078,#120625 55%,#05020e);
+}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+nav a{color:#d9baff;text-decoration:none;margin:8px}
+h1{text-align:center;font-size:48px;margin-top:75px}
+.sub{text-align:center;color:#cbb8e8}
+.player{
+ max-width:430px;margin:40px auto;padding:30px;
+ border:1px solid #b16aff66;border-radius:25px;
+ background:#ffffff0c;text-align:center;
+ box-shadow:0 0 35px #9b40ff33;
+}
+.disc{
+ width:180px;height:180px;border-radius:50%;margin:15px auto 25px;
+ background:repeating-radial-gradient(circle,#171027 0 9px,#8f45c8 10px 12px,#171027 13px 20px);
+ display:grid;place-items:center;
+ animation:spin 7s linear infinite;animation-play-state:paused;
+}
+.disc.playing{animation-play-state:running}
+.disc span{background:#dca9ff;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;color:#241038}
+@keyframes spin{to{transform:rotate(360deg)}}
+button,select{border:1px solid #b879ff;background:#35145a;color:white;padding:12px 18px;border-radius:25px}
+button{cursor:pointer;margin:6px}
+button:hover{background:#7838ad}
+select{width:100%;margin:15px 0}
+input{width:100%;accent-color:#bd79ff}
+.controls{margin:15px}
+label{display:block;text-align:left;color:#d9c6f5;margin-top:15px}
+#status{color:#c9a4f5;margin-top:15px}
+.visualizer{display:flex;justify-content:center;gap:5px;height:45px;align-items:center;margin-top:20px}
+.visualizer i{width:5px;height:12px;border-radius:5px;background:#c58aff}
+.playing~.visualizer i{animation:wave .6s infinite alternate}
+.visualizer i:nth-child(2n){animation-delay:.2s}
+.visualizer i:nth-child(3n){animation-delay:.4s}
+@keyframes wave{to{height:42px}}
+footer{text-align:center;color:#9f8bb9;margin-top:60px}
+</style>
+</head>
+<body>
+<nav>
+<strong>✦ DREAMSCAPE</strong>
+<div>
+<a href="index.html">Home</a>
+<a href="wallpapers.html">Wallpapers</a>
+<a href="explore.html">Explore</a>
+</div>
+</nav>
+
+<h1>Cosmic Music</h1>
+<p class="sub">Relax. Listen. Escape into another universe.</p>
+
+<div class="player">
+ <div class="disc" id="disc"><span>✦</span></div>
+ <h2 id="trackName">Cosmic Dreams</h2>
+ <p>Dreamscape Audio Experience</p>
+
+ <select id="track">
+  <option value="0">Cosmic Dreams</option>
+  <option value="1">Midnight Atmosphere</option>
+  <option value="2">Space Journey</option>
+ </select>
+
+ <audio id="audio" preload="none"></audio>
+
+ <div class="controls">
+  <button onclick="previousTrack()">⏮</button>
+  <button id="playBtn" onclick="togglePlay()">▶ Play</button>
+  <button onclick="nextTrack()">⏭</button>
+ </div>
+
+ <label>Progress</label>
+ <input type="range" id="progress" min="0" max="100" value="0">
+
+ <label>Volume</label>
+ <input type="range" id="volume" min="0" max="1" step=".01" value=".7">
+
+ <p id="status">Choose a track to begin.</p>
+
+ <div class="visualizer" id="visualizer">
+  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+ </div>
+</div>
+
+<footer>Dreamscape © 2026 · Music for dreamers</footer>
+
+<script>
+const tracks=[
+ {name:"Cosmic Dreams",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+ {name:"Midnight Atmosphere",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+ {name:"Space Journey",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"}
+];
+
+const audio=document.getElementById("audio");
+const track=document.getElementById("track");
+const disc=document.getElementById("disc");
+const playBtn=document.getElementById("playBtn");
+const statusText=document.getElementById("status");
+const progress=document.getElementById("progress");
+
+function loadTrack(){
+ const selected=tracks[Number(track.value)];
+ audio.pause();
+ audio.src=selected.url;
+ document.getElementById("trackName").textContent=selected.name;
+ playBtn.textContent="▶ Play";
+ disc.classList.remove("playing");
+ progress.value=0;
+ statusText.textContent="Ready to play: "+selected.name;
+}
+
+function togglePlay(){
+ if(audio.paused){
+  audio.play().then(()=>{
+   playBtn.textContent="⏸ Pause";
+   disc.classList.add("playing");
+   statusText.textContent="Now playing ✨";
+  }).catch(()=>{
+   statusText.textContent="Audio could not load. Check your internet connection.";
+  });
+ }else{
+  audio.pause();
+  playBtn.textContent="▶ Play";
+  disc.classList.remove("playing");
+  statusText.textContent="Paused";
+ }
+}
+
+function nextTrack(){
+ track.value=(Number(track.value)+1)%tracks.length;
+ loadTrack();
+ togglePlay();
+}
+
+function previousTrack(){
+ track.value=(Number(track.value)+tracks.length-1)%tracks.length;
+ loadTrack();
+ togglePlay();
+}
+
+track.addEventListener("change",loadTrack);
+document.getElementById("volume").addEventListener("input",e=>audio.volume=e.target.value);
+audio.volume=.7;
+
+audio.addEventListener("timeupdate",()=>{
+ if(audio.duration)progress.value=(audio.currentTime/audio.duration)*100;
+});
+
+progress.addEventListener("input",()=>{
+ if(audio.duration)audio.currentTime=(progress.value/100)*audio.duration;
+});
+
+audio.addEventListener("ended",nextTrack);
+audio.addEventListener("error",()=>{
+ statusText.textContent="Track unavailable. Try another track.";
+ playBtn.textContent="▶ Play";
+ disc.classList.remove("playing");
+});
+
+loadTrack();
+</script>
+</body>
+</html>
