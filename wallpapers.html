@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamscape | Wallpapers</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080516;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:25px}
+header a{color:#d8a0ff;text-decoration:none}
+h1{font-size:42px;color:#d9a0ff;margin:35px 0 12px;text-shadow:0 0 20px #a52aff}
+p{color:#c8b5df}
+.search{text-align:center;margin:25px}
+input{padding:14px;width:85%;max-width:400px;border-radius:25px;border:1px solid #b66cff;background:#17102b;color:white}
+.filters{text-align:center;margin:20px}
+button{padding:11px 18px;margin:5px;border:1px solid #b66cff;border-radius:25px;background:#291344;color:white;cursor:pointer}
+button:hover{background:#8136b5}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:25px;max-width:1100px;margin:auto}
+.card{background:#17102b;padding:12px;border-radius:18px;border:1px solid #633c8b}
+.art{height:230px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;cursor:pointer}
+.art strong{font-size:24px;text-shadow:0 0 15px white}
+.art span{margin-top:8px;font-size:12px;letter-spacing:3px}
+.card h3{margin:15px 0 5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{flex:1}
+.favorite{color:#ff8bcf}
+#preview{display:none;position:fixed;inset:0;background:#000e;z-index:5;align-items:center;justify-content:center;padding:20px}
+#preview .art{width:min(90vw,400px);height:65vh}
+footer{text-align:center;padding:30px;color:#9887ac}
+</style>
+</head>
+<body>
+<header><a href="index.html">✦ DREAMSCAPE HOME</a></header>
+<main>
+<center>
+<h1>Wallpaper Universe</h1>
+<p>Choose your own piece of the galaxy.</p>
+</center>
+<div class="search">
+<input id="search" placeholder="Search wallpapers..." oninput="render()">
+</div>
+<div class="filters">
+<button onclick="filter('all')">All</button>
+<button onclick="filter('galaxy')">Galaxy</button>
+<button onclick="filter('nebula')">Nebula</button>
+<button onclick="filter('dream')">Dream</button>
+</div>
+<div class="gallery" id="gallery"></div>
+</main>
+<div id="preview" onclick="closePreview()">
+<div class="art" id="previewArt"></div>
+</div>
+<footer>✦ Dreamscape — Your universe, your imagination ✦</footer>
+<script>
+const wallpapers=[
+{name:"Purple Galaxy",category:"galaxy",colors:["#09051e","#7422b5","#e18aff"]},
+{name:"Cosmic Dream",category:"dream",colors:["#090d31","#3224a1","#ff77cf"]},
+{name:"Neon Nebula",category:"nebula",colors:["#10051e","#bd287e","#653aff"]},
+{name:"Midnight Space",category:"galaxy",colors:["#030817","#133b72","#9d7cff"]},
+{name:"Pink Universe",category:"dream",colors:["#250b35","#b72d9a","#ff9acb"]},
+{name:"Blue Nebula",category:"nebula",colors:["#06152c","#126caa","#a8e5ff"]}
+];
+let selected="all";
+let favorites=[];
+function filter(category){selected=category;render()}
+function artwork(w){
+return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 65% 35%,${w.colors[2]},transparent 15%),radial-gradient(ellipse at 35% 65%,${w.colors[1]},transparent 40%),linear-gradient(145deg,${w.colors[0]},${w.colors[1]})"><strong>✦</strong><span>DREAMSCAPE</span></div>`;
+}
+function render(){
+const term=document.getElementById("search").value.toLowerCase();
+document.getElementById("gallery").innerHTML=wallpapers.filter(w=>(selected==="all"||w.category===selected)&&w.name.toLowerCase().includes(term)).map(w=>`
+<div class="card">
+<div class="art" onclick="preview('${w.name}')">${artwork(w)}</div>
+<h3>${w.name}</h3>
+<p>${w.category.toUpperCase()}</p>
+<div class="actions">
+<button onclick="download('${w.name}')">↓ Download</button>
+<button class="favorite" onclick="favorite('${w.name}')">${favorites.includes(w.name)?"♥":"♡"}</button>
+</div>
+</div>`).join("")||"<p>No wallpapers found.</p>";
+}
+function favorite(name){
+favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];
+render();
+}
+function preview(name){
+const w=wallpapers.find(x=>x.name===name);
+document.getElementById("previewArt").innerHTML=artwork(w);
+document.getElementById("preview").style.display="flex";
+}
+function closePreview(){document.getElementById("preview").style.display="none"}
+function download(name){
+const w=wallpapers.find(x=>x.name===name);
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${w.colors[0]}"/><stop offset="1" stop-color="${w.colors[1]}"/></linearGradient><radialGradient id="r"><stop stop-color="${w.colors[2]}" stop-opacity=".9"/><stop offset="1" stop-color="${w.colors[2]}" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#g)"/><circle cx="650" cy="650" r="600" fill="url(#r)"/><text x="540" y="1000" fill="white" font-size="65" text-anchor="middle" font-family="Arial">✦ DREAMSCAPE ✦</text></svg>`;
+const blob=new Blob([svg],{type:"image/svg+xml"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=name.replaceAll(" ","-")+".svg";
+a.click();URL.revokeObjectURL(url);
+}
+render();
+</script>
+</body>
+</html>
